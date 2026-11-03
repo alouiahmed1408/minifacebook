@@ -39,14 +39,15 @@ public class PostService implements IPostService{
     @Override
     public Post updatePost(int id, Post p) {
         Post pt=findById(id);
-        pt.setIdPost(p.getIdPost());
-        pt.setAuthor(p.getAuthor());
-        pt.setComments(p.getComments());
+        if(pt==null){
+            return null;
+        }
         pt.setContent(p.getContent());
         pt.setImage(p.getImage());
-        pt.setLikes(p.getLikes());
-        pt.setDateCreation(p.getDateCreation());
-        return pt;
+        if(p.getDateCreation()!=null){
+            pt.setDateCreation(p.getDateCreation());
+        }
+        return postRepo.save(pt);
     }
 
     @Override
